@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,25 +28,25 @@ table{width:100%;font-size:12px;border-collapse:collapse} th,td{padding:7px;bord
 <h1>🥇 XAUUSD JOURNAL PRO</h1>
 
 <div class="card stat">
-<div><span>Net P&L</span><b id="net"> $0</b></div>
+<div><span>Net P&amp;L</span><b id="net"> $0</b></div>
 <div><span>Winrate</span><b id="wr">0%</b></div>
 <div><span>Trades</span><b id="tc">0</b></div>
 </div>
 
 <div class="card">
-<h2>1. MARKET CONTEXT - Kabla ya Trade</h2>
-<p class="small">Chagua: Inasaidia trade yangu, Inapinga, au Neutral</p>
-<label>DXY</label><select id="m_dxy"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
-<label>US10Y</label><select id="m_10y"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
-<label>US2Y</label><select id="m_2y"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
-<label>VIX</label><select id="m_vix"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
-<label>OIL</label><select id="m_oil"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<h2>1. MARKET CONTEXT - Before Trade</h2>
+<p class="small">Select: Helps my trade, Against, or Neutral</p>
+<label>DXY</label><select id="m_dxy"><option value="1">✅ Helps</option><option value="0">➖ Neutral</option><option value="-1">❌ Against</option></select>
+<label>US10Y</label><select id="m_10y"><option value="1">✅ Helps</option><option value="0">➖ Neutral</option><option value="-1">❌ Against</option></select>
+<label>US2Y</label><select id="m_2y"><option value="1">✅ Helps</option><option value="0">➖ Neutral</option><option value="-1">❌ Against</option></select>
+<label>VIX</label><select id="m_vix"><option value="1">✅ Helps</option><option value="0">➖ Neutral</option><option value="-1">❌ Against</option></select>
+<label>OIL</label><select id="m_oil"><option value="1">✅ Helps</option><option value="0">➖ Neutral</option><option value="-1">❌ Against</option></select>
 <p id="marketWarn" class="small"></p>
 </div>
 
 <div class="card">
-<h2>2. CHECKLIST - Supply/Demand + Liquidity</h2>
-<p class="small">Tick angalau 8 ndio Save iwake. Grade inajihesabu yenyewe.</p>
+<h2>2. CHECKLIST - Supply / Demand + Liquidity</h2>
+<p class="small">Tick at least 8 to enable Save. Grade is calculated automatically.</p>
 <div id="checks"></div>
 <p><b>Score: <span id="score">0</span>/13 | Grade: <span id="grade">-</span></b></p>
 </div>
@@ -74,36 +74,36 @@ table{width:100%;font-size:12px;border-collapse:collapse} th,td{padding:7px;bord
 <div><label>Lot</label><input id="lot" type="number" step="0.01" value="0.01"></div>
 <div><label>Exit Price</label><input id="exit" type="number" step="0.01"></div>
 </div>
-<label>Lesson Learned</label><textarea id="lesson" rows="2" placeholder="Nini nimejifunza?"></textarea>
-<label>Screenshot (picha)</label><input id="shot" type="file" accept="image/*">
+<label>Lesson Learned</label><textarea id="lesson" rows="2" placeholder="What did I learn?"></textarea>
+<label>Screenshot</label><input id="shot" type="file" accept="image/*">
 <p class="small" id="calc">Risk Amount: $0 | R Multiple: -</p>
 <button class="btn" id="saveBtn" disabled onclick="saveTrade()">💾 SAVE TRADE</button>
 </div>
 
 <div class="card">
 <h2>4. MY TRADES + MONTHLY REVIEW</h2>
-<label>Filter Mwezi</label><input type="month" id="monthFilter" onchange="render()">
+<label>Filter by Month</label><input type="month" id="monthFilter" onchange="render()">
 <div id="monthly" class="small" style="margin:8px 0"></div>
-<div style="overflow:auto"><table><thead><tr><th>Tarehe</th><th>Pair/Dir</th><th>Grade</th><th>P&L</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div style="overflow:auto"><table><thead><tr><th>Date</th><th>Pair/Dir</th><th>Grade</th><th>P&amp;L</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
 <button onclick="exportCSV()" style="background:#334155;color:white;margin-top:10px">⬇ Export CSV</button>
-<button onclick="clearAll()" style="background:#7f1d1d;color:white;margin-top:6px">🗑 Futa Zote</button>
+<button onclick="clearAll()" style="background:#7f1d1d;color:white;margin-top:6px">🗑 Delete All</button>
 </div>
 
 <script>
 const checklist=[
-"4H Bias iko wazi? Supply (Sell) au Demand (Buy)",
-"4H Liquidity iko wazi? Equal highs/lows",
-"Premium / Discount? Sell tu Premium, Buy tu Discount",
-"1H Supply/Demand ni fresh? Haijamitigate",
-"Inducement imetengenezwa kabla ya eneo?",
-"Bei iko kwenye 1H OB/FVG ndani ya Supply/Demand?",
-"DXY inathibitisha? DXY kinyume na Gold",
-"Liquidity Sweep ya 15M imetokea?",
-"MSS / BOS ya 15M imetokea?",
-"5M OB/FVG ya kuingia kwenye retest?",
-"Internal -> External? FVG kwenda swing inayofuata",
-"SL nyuma ya sweep, TP 1:2 hadi liquidity inayofuata?",
-"Hakuna news kubwa + London/NY + Niko calm?"
+"4H Bias is clear? Supply (Sell) or Demand (Buy)",
+"4H Liquidity is clear? Equal highs / lows",
+"Premium / Discount? Sell only in Premium, Buy only in Discount",
+"1H Supply / Demand is fresh? Not mitigated yet",
+"Inducement created before my zone?",
+"Price is at 1H OB / FVG inside Supply / Demand?",
+"DXY confirms? DXY opposite to Gold",
+"15M Liquidity Sweep happened?",
+"15M MSS / BOS happened?",
+"5M OB / FVG entry on retest?",
+"Internal -> External? FVG to next swing",
+"SL behind sweep, TP 1:2 to next liquidity?",
+"No major news + London / NY + I am calm?"
 ];
 let trades=JSON.parse(localStorage.getItem('trades')||'[]');
 const checksEl=document.getElementById('checks');
@@ -115,9 +115,9 @@ checklist.forEach((t,i)=>{
 function marketScore(){
   let s=['m_dxy','m_10y','m_2y','m_vix','m_oil'].reduce((a,id)=>a+parseInt(document.getElementById(id).value),0);
   let w=document.getElementById('marketWarn');
-  if(s<=-2) w.innerHTML='<b style="color:#ef4444">⚠️ Market Context INAPINGA - Punguza Risk au Subiri</b>';
-  else if(s>=3) w.innerHTML='<b style="color:#22c55e">✅ Market Context INASAIDIA - Confluence Nzuri</b>';
-  else w.innerHTML='Market Context ni Neutral';
+  if(s<=-2) w.innerHTML='<b style="color:#ef4444">⚠️ Market Context is AGAINST - Reduce Risk or Wait</b>';
+  else if(s>=3) w.innerHTML='<b style="color:#22c55e">✅ Market Context is SUPPORTIVE - Good Confluence</b>';
+  else w.innerHTML='Market Context is Neutral';
   return s;
 }
 ['m_dxy','m_10y','m_2y','m_vix','m_oil'].forEach(id=>document.getElementById(id).addEventListener('change',updateScore));
@@ -135,10 +135,33 @@ function updateScore(){
 ['capital','riskpct'].forEach(id=>document.getElementById(id).addEventListener('input',updateScore));
 function saveTrade(){
   let entry=+document.getElementById('entry').value, exit=+document.getElementById('exit').value, lot=+document.getElementById('lot').value;
-  if(!entry||!exit){alert('Weka Entry na Exit');return;}
+  if(!entry||!exit){alert('Enter Entry and Exit');return;}
   let dir=document.getElementById('dir').value;
   let pnl = dir==='Buy' ? (exit-entry)*lot*100 : (entry-exit)*lot*100;
   let file=document.getElementById('shot').files[0];
   let done=(img='')=>{
     trades.unshift({date:new Date().toISOString().slice(0,10),pair:document.getElementById('pair').value,dir,session:document.getElementById('session').value,setup:document.getElementById('setup').value,grade:document.getElementById('grade').innerText,pnl:+pnl.toFixed(2),lesson:document.getElementById('lesson').value,img});
-    localStorage.setItem('trades',JSON.stringify(trades)); render(); alert('Trade Imesave!
+    localStorage.setItem('trades',JSON.stringify(trades)); render(); alert('Trade Saved! P&L: $'+pnl.toFixed(2));
+  };
+  if(file){let r=new FileReader(); r.onload=e=>done(e.target.result); r.readAsDataURL(file);} else done();
+}
+function render(){
+  let mf=document.getElementById('monthFilter').value;
+  let list= mf? trades.filter(t=>t.date.startsWith(mf)) : trades;
+  let net=list.reduce((a,t)=>a+t.pnl,0);
+  let wins=list.filter(t=>t.pnl>0).length;
+  document.getElementById('net').innerText=' $'+net.toFixed(2);
+  document.getElementById('wr').innerText= list.length? Math.round(wins/list.length*100)+'%':'0%';
+  document.getElementById('tc').innerText=list.length;
+  let best={}; list.forEach(t=>{best[t.setup]=(best[t.setup]||0)+t.pnl});
+  let bestSetup=Object.keys(best).sort((a,b)=>best[b]-best[a])[0]||'-';
+  document.getElementById('monthly').innerHTML=`<b>Monthly Review ${mf||'All'}:</b> Net $${net.toFixed(2)} | Winrate ${list.length?Math.round(wins/list.length*100):0}% | Best Setup: ${bestSetup}`;
+  document.getElementById('tbody').innerHTML=list.map((t,i)=>`<tr><td>${t.date}</td><td>${t.pair} ${t.dir}</td><td>${t.grade}</td><td class="${t.pnl>=0?'win':'loss'}">$${t.pnl}</td><td><button onclick="del(${trades.indexOf(t)})" style="width:auto;padding:4px 8px;background:#ef4444;color:white">X</button></td></tr>`).join('')||'<tr><td colspan="5">No trades yet</td></tr>';
+}
+function del(i){ if(confirm('Delete this trade?')){trades.splice(i,1); localStorage.setItem('trades',JSON.stringify(trades)); render();} }
+function clearAll(){ if(confirm('Delete all?')){trades=[]; localStorage.removeItem('trades'); render();} }
+function exportCSV(){ let csv='Date,Pair,Dir,Session,Setup,Grade,PnL,Lesson\n'+trades.map(t=>[t.date,t.pair,t.dir,t.session,t.setup,t.grade,t.pnl,'"'+t.lesson+'"'].join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='journal.csv'; a.click(); }
+updateScore(); render();
+</script>
+</body>
+</html>
