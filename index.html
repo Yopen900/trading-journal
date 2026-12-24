@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAUUSD Journal - Pro</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui;background:#0f172a;color:#e2e8f0;padding:12px}
+h1{font-size:22px;color:#facc15;text-align:center} h2{font-size:17px;color:#facc15;border-bottom:1px solid #334155;padding-bottom:5px}
+.card{background:#1e293b;border-radius:12px;padding:14px;margin-bottom:12px}
+label{font-size:13px;color:#94a3b8;display:block;margin-top:10px}
+input,select,textarea{width:100%;padding:10px;margin-top:4px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:white}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+.btn{background:#eab308;color:black;margin-top:12px}
+.btn:disabled{background:#475569;color:#94a3b8}
+.check{display:flex;gap:10px;align-items:flex-start;background:#0f172a;padding:9px;border-radius:8px;margin-top:6px;font-size:14px}
+.check input{width:20px;height:20px;margin:0;flex-shrink:0}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.stat div{background:#0f172a;padding:10px;border-radius:10px}
+.stat b{font-size:18px;display:block;color:#facc15}
+table{width:100%;font-size:12px;border-collapse:collapse} th,td{padding:7px;border-bottom:1px solid #334155;text-align:left}
+.win{color:#22c55e;font-weight:700}.loss{color:#ef4444;font-weight:700}
+.small{font-size:12px;color:#94a3b8}
+</style>
+</head>
+<body>
+<h1>🥇 XAUUSD JOURNAL PRO</h1>
+
+<div class="card stat">
+<div><span>Net P&L</span><b id="net"> $0</b></div>
+<div><span>Winrate</span><b id="wr">0%</b></div>
+<div><span>Trades</span><b id="tc">0</b></div>
+</div>
+
+<div class="card">
+<h2>1. MARKET CONTEXT - Kabla ya Trade</h2>
+<p class="small">Chagua: Inasaidia trade yangu, Inapinga, au Neutral</p>
+<label>DXY</label><select id="m_dxy"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<label>US10Y</label><select id="m_10y"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<label>US2Y</label><select id="m_2y"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<label>VIX</label><select id="m_vix"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<label>OIL</label><select id="m_oil"><option value="1">✅ Inasaidia</option><option value="0">➖ Neutral</option><option value="-1">❌ Inapinga</option></select>
+<p id="marketWarn" class="small"></p>
+</div>
+
+<div class="card">
+<h2>2. CHECKLIST - Supply/Demand + Liquidity</h2>
+<p class="small">Tick angalau 8 ndio Save iwake. Grade inajihesabu yenyewe.</p>
+<div id="checks"></div>
+<p><b>Score: <span id="score">0</span>/13 | Grade: <span id="grade">-</span></b></p>
+</div>
+
+<div class="card">
+<h2>3. TRADE DETAILS</h2>
+<div class="row">
+<div><label>Capital ($)</label><input id="capital" type="number" value="1000"></div>
+<div><label>Risk %</label><input id="riskpct" type="number" value="1" step="0.1"></div>
+</div>
+<div class="row">
+<div><label>Pair</label><select id="pair"><option>XAUUSD</option><option>EURUSD</option><option>GBPUSD</option><option>US30</option></select></div>
+<div><label>Buy / Sell</label><select id="dir"><option>Buy</option><option>Sell</option></select></div>
+</div>
+<div class="row">
+<div><label>Session</label><select id="session"><option>London</option><option>New York</option><option>Asian</option></select></div>
+<div><label>Setup</label><select id="setup"><option>Supply/Demand + Sweep + MSS</option><option>Demand + Sweep + BOS</option><option>Supply + Sweep + MSS</option></select></div>
+</div>
+<label>Entry</label><input id="entry" type="number" step="0.01">
+<div class="row">
+<div><label>SL</label><input id="sl" type="number" step="0.01"></div>
+<div><label>TP</label><input id="tp" type="number" step="0.01"></div>
+</div>
+<div class="row">
+<div><label>Lot</label><input id="lot" type="number" step="0.01" value="0.01"></div>
+<div><label>Exit Price</label><input id="exit" type="number" step="0.01"></div>
+</div>
+<label>Lesson Learned</label><textarea id="lesson" rows="2" placeholder="Nini nimejifunza?"></textarea>
+<label>Screenshot (picha)</label><input id="shot" type="file" accept="image/*">
+<p class="small" id="calc">Risk Amount: $0 | R Multiple: -</p>
+<button class="btn" id="saveBtn" disabled onclick="saveTrade()">💾 SAVE TRADE</button>
+</div>
+
+<div class="card">
+<h2>4. MY TRADES + MONTHLY REVIEW</h2>
+<label>Filter Mwezi</label><input type="month" id="monthFilter" onchange="render()">
+<div id="monthly" class="small" style="margin:8px 0"></div>
+<div style="overflow:auto"><table><thead><tr><th>Tarehe</th><th>Pair/Dir</th><th>Grade</th><th>P&L</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+<button onclick="exportCSV()" style="background:#334155;color:white;margin-top:10px">⬇ Export CSV</button>
+<button onclick="clearAll()" style="background:#7f1d1d;color:white;margin-top:6px">🗑 Futa Zote</button>
+</div>
+
+<script>
+const checklist=[
+"4H Bias iko wazi? Supply (Sell) au Demand (Buy)",
+"4H Liquidity iko wazi? Equal highs/lows",
+"Premium / Discount? Sell tu Premium, Buy tu Discount",
+"1H Supply/Demand ni fresh? Haijamitigate",
+"Inducement imetengenezwa kabla ya eneo?",
+"Bei iko kwenye 1H OB/FVG ndani ya Supply/Demand?",
+"DXY inathibitisha? DXY kinyume na Gold",
+"Liquidity Sweep ya 15M imetokea?",
+"MSS / BOS ya 15M imetokea?",
+"5M OB/FVG ya kuingia kwenye retest?",
+"Internal -> External? FVG kwenda swing inayofuata",
+"SL nyuma ya sweep, TP 1:2 hadi liquidity inayofuata?",
+"Hakuna news kubwa + London/NY + Niko calm?"
+];
+let trades=JSON.parse(localStorage.getItem('trades')||'[]');
+const checksEl=document.getElementById('checks');
+checklist.forEach((t,i)=>{
+  let d=document.createElement('div'); d.className='check';
+  d.innerHTML=`<input type="checkbox" onchange="updateScore()"> <span>${i+1}. ${t}</span>`;
+  checksEl.appendChild(d);
+});
+function marketScore(){
+  let s=['m_dxy','m_10y','m_2y','m_vix','m_oil'].reduce((a,id)=>a+parseInt(document.getElementById(id).value),0);
+  let w=document.getElementById('marketWarn');
+  if(s<=-2) w.innerHTML='<b style="color:#ef4444">⚠️ Market Context INAPINGA - Punguza Risk au Subiri</b>';
+  else if(s>=3) w.innerHTML='<b style="color:#22c55e">✅ Market Context INASAIDIA - Confluence Nzuri</b>';
+  else w.innerHTML='Market Context ni Neutral';
+  return s;
+}
+['m_dxy','m_10y','m_2y','m_vix','m_oil'].forEach(id=>document.getElementById(id).addEventListener('change',updateScore));
+function updateScore(){
+  let c=[...document.querySelectorAll('#checks input')].filter(x=>x.checked).length;
+  let m=marketScore();
+  let total=c + (m>=3?1:0);
+  let g= total>=11?'A+': total>=8?'B':'C - NO TRADE';
+  document.getElementById('score').innerText=total;
+  document.getElementById('grade').innerText=g;
+  document.getElementById('saveBtn').disabled = total<8;
+  let cap=+document.getElementById('capital').value||0, rp=+document.getElementById('riskpct').value||0;
+  document.getElementById('calc').innerText=`Risk Amount: $${(cap*rp/100).toFixed(2)} | Market Score: ${m} | Grade: ${g}`;
+}
+['capital','riskpct'].forEach(id=>document.getElementById(id).addEventListener('input',updateScore));
+function saveTrade(){
+  let entry=+document.getElementById('entry').value, exit=+document.getElementById('exit').value, lot=+document.getElementById('lot').value;
+  if(!entry||!exit){alert('Weka Entry na Exit');return;}
+  let dir=document.getElementById('dir').value;
+  let pnl = dir==='Buy' ? (exit-entry)*lot*100 : (entry-exit)*lot*100;
+  let file=document.getElementById('shot').files[0];
+  let done=(img='')=>{
+    trades.unshift({date:new Date().toISOString().slice(0,10),pair:document.getElementById('pair').value,dir,session:document.getElementById('session').value,setup:document.getElementById('setup').value,grade:document.getElementById('grade').innerText,pnl:+pnl.toFixed(2),lesson:document.getElementById('lesson').value,img});
+    localStorage.setItem('trades',JSON.stringify(trades)); render(); alert('Trade Imesave!
